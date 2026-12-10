@@ -24,7 +24,7 @@ If the script is interrupted while Android apps fail to launch, run `adb shell s
 
 ## What was observed
 
-The device had working internet, but Google's check-in and an older Phone-app workaround did not enable the OEM switch. We also factory-reset it and sideloaded Google's signed December 2019 OTA before discovering the working permission change. Whether those earlier steps are necessary is unknown. The equivalent commands were exercised on this handset; the packaged script has not been run end to end on a second device. This is not a broadly verified unlock method.
+The device had working internet, but Google's check-in and an older Phone-app workaround did not enable the OEM switch. We also factory-reset it and sideloaded Google's signed December 2019 OTA before discovering the working permission change. Whether those earlier steps are necessary is unknown. The equivalent commands were exercised on this handset. This is not a broadly verified unlock method.
 
 The temporary process uses Android's `system_app` identity to run `pm set-user-restriction --user 0 no_oem_unlock 0`. On this Pixel, the OEM lock service uses that restriction for its carrier gate. We verified the restriction was gone after reboot, then enabled the OEM switch in Settings.
 
